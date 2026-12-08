@@ -289,6 +289,14 @@ ok "Copied smali: CrystalGuideline, GuidelineService, ShowGuidelineRunnable → 
 info "Step 4/7 — Placing libcrystal_guideline.so…"
 mkdir -p "$DECOMPILED/lib/arm64-v8a"
 cp "$SO_SRC" "$DECOMPILED/lib/arm64-v8a/libcrystal_guideline.so"
+# apktool.yml's doNotCompress list is captured at decode time, before this file
+# exists. Without this entry, apktool compresses the .so on rebuild, which
+# breaks extractNativeLibs="false" apps (install fails with
+# INSTALL_FAILED_INVALID_APK: Failed to extract native libraries).
+APKTOOL_YML="$DECOMPILED/apktool.yml"
+if [[ -f "$APKTOOL_YML" ]] && ! grep -q "lib/arm64-v8a/libcrystal_guideline.so" "$APKTOOL_YML"; then
+    sed -i '/^doNotCompress:/a - lib/arm64-v8a/libcrystal_guideline.so' "$APKTOOL_YML"
+fi
 ok "Copied .so → lib/arm64-v8a/"
 
 # ═══════════════════════════════════════════════════════════════
