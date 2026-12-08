@@ -61,7 +61,7 @@
     iput-object v0, p0, Lcom/crystal/GuidelineService;->view:Lcom/crystal/GuidelineView;
 
     # View must be hardware-accelerated for smooth redraws
-    const/high16 v1, 0x100  # View.LAYER_TYPE_HARDWARE = 2
+    const/4 v1, 0x2         # View.LAYER_TYPE_HARDWARE = 2
     const/4 v2, 0x0
     invoke-virtual {v0, v1, v2}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
 
@@ -75,8 +75,7 @@
     const/16 v5, 0x228
     const/16 v6, -3        # PixelFormat.TRANSLUCENT
 
-    invoke-direct {v1, v2, v3, v4, v5, v6}, \
-        Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
+    invoke-direct/range {v1 .. v6}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
 
     # addView
     iget-object v2, p0, Lcom/crystal/GuidelineService;->wm:Landroid/view/WindowManager;
